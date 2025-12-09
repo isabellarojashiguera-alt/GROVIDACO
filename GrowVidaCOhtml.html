@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowVidaCo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      background: #f8f9fa; 
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header { 
+      background: linear-gradient(135deg, #2e7d32, #4caf50); 
+      color: white; 
+      padding: 2rem; 
+      text-align: center; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+    }
+    
+    nav { 
+      background: #1b5e20; 
+      padding: 1rem; 
+      display: flex; 
+      gap: 2rem; 
+      justify-content: center; 
+      flex-wrap: wrap;
+    }
+    
+    nav a { 
+      color: white; 
+      text-decoration: none; 
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: background-color 0.3s ease;
+    }
+    
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .container { 
+      padding: 2rem 1.5rem; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+    
+    .section-title { 
+      font-size: 2rem; 
+      margin-bottom: 1.5rem; 
+      color: #2e7d32;
+      text-align: center;
+      font-weight: 700;
+    }
+    
+    .products-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+      gap: 1.5rem; 
+    }
+    
+    .product-card { 
+      background: white; 
+      padding: 1.5rem; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    
+    .product-card img { 
+      width: 100%; 
+      border-radius: 10px; 
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    
+    .product-card h3 {
+      margin: 0 0 0.5rem 0;
+      color: #2e7d32;
+    }
+    
+    .product-card p {
+      margin: 0;
+      color: #666;
+    }
+    
+    .nutri-card { 
+      background: white; 
+      padding: 1.5rem; 
+      margin: 1.5rem 0; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+      display: flex; 
+      gap: 1.5rem; 
+      align-items: flex-start;
+      transition: transform 0.3s ease;
+    }
+    
+    .nutri-card:hover {
+      transform: translateY(-3px);
+    }
+    
+    .nutri-card img { 
+      width: 120px; 
+      height: 120px; 
+      border-radius: 12px; 
+      object-fit: cover; 
+      flex-shrink: 0;
+    }
+    
+    .nutri-card h3 {
+      margin: 0 0 0.5rem 0;
+      color: #2e7d32;
+    }
+    
+    .nutri-card p {
+      margin: 0 0 1rem 0;
+      color: #555;
+    }
+    
+    .chat-btn { 
+      background: linear-gradient(135deg, #4caf50, #2e7d32); 
+      color: white; 
+      padding: 0.75rem 1.5rem; 
+      border: none; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .chat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    
+    .story-box { 
+      background: white; 
+      padding: 2rem; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    }
+    
+    .story-box p {
+      margin: 0 0 1rem 0;
+      font-size: 1.1rem;
+    }
+    
+    footer { 
+      text-align: center; 
+      padding: 1.5rem; 
+      color: #666; 
+      background: #f1f3f4;
+      margin-top: 2rem;
+    }
+    
+    /* Chat Modal Styles */
+    #chatModal {
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0,0,0,0.7); 
+      justify-content: center; 
+      align-items: center;
+      z-index: 1000;
+    }
+    
+    .chat-container {
+      background: white; 
+      width: 90%; 
+      max-width: 400px; 
+      height: 80vh;
+      max-height: 600px;
+      padding: 1.5rem; 
+      border-radius: 15px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .chat-header {
+      text-align: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .chat-header h2 {
+      margin: 0;
+      color: #2e7d32;
+      font-size: 1.3rem;
+    }
+    
+    #chatContent {
+      flex: 1; 
+      overflow-y: auto; 
+      border: 1px solid #e0e0e0; 
+      padding: 1rem; 
+      border-radius: 10px; 
+      margin-bottom: 1rem; 
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .message {
+      margin-bottom: 0.8rem;
+      padding: 0.6rem;
+      border-radius: 18px;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+    
+    .nutri-message {
+      background: #e8f5e9;
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+    
+    .user-message {
+      background: #bbdefb;
+      align-self: flex-end;
+      text-align: right;
+      border-bottom-right-radius: 5px;
+    }
+    
+    .message strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-weight: 700;
+    }
+    
+    #userInput {
+      padding: 0.8rem;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+    
+    .chat-buttons {
+      display: flex;
+      gap: 0.8rem;
+    }
+    
+    .send-btn {
+      flex: 1;
+      padding: 0.8rem;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    .send-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .close-btn {
+      flex: 1;
+      padding: 0.8rem;
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    .close-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    /* Typing indicator */
+    .typing {
+      align-self: flex-start;
+      background: #e0e0e0;
+      padding: 0.6rem;
+      border-radius: 18px;
+      font-style: italic;
+      color: #666;
+      border-bottom-left-radius: 5px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nutri-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .nutri-card img {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .chat-container {
+        width: 95%;
+        height: 85vh;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GrowVidaCo</h1>
+    <p>Encuentra a los mejores nutriólogos cerca de ti</p>
+  </header>
+
+  <nav>
+    <a href="#nutriologos">Nutriólogos</a>
+    <a href="#productos">Nuestros Productos</a>
+    <a href="#historia">Nuestra Historia</a>
+  </nav>
+
+  <div class="container" id="nutriologos">
+    <h2 class="section-title">Nutriólogos destacados</h2>
+
+    <div class="nutri-card">
+      <img src="https://placehold.co/300x300/4CAF50/white?text=Pepe" alt="Pepe Lopez" />
+      <div>
+        <h3>José "Pepe" Lopez</h3>
+        <p>Graduado del Tec de Monterrey. Especialista en nutrición deportiva y optimización del rendimiento físico.</p>
+        <button class="chat-btn" onclick="openChat('Pepe')">Chatear con Pepe</button>
+      </div>
+    </div>
+
+    <div class="nutri-card">
+      <img src="https://placehold.co/300x300/2196F3/white?text=Sofía" alt="Sofía Salgado" />
+      <div>
+        <h3>Sofía Salgado</h3>
+        <p>Egresada de la Universidad Anáhuac. Experta en control de peso, salud digestiva y bienestar integral.</p>
+        <button class="chat-btn" onclick="openChat('Sofía')">Chatear con Sofía</button>
+      </div>
+    </div>
+
+    <div class="nutri-card">
+      <img src="https://placehold.co/300x300/9C27B0/white?text=Yara" alt="Yara Campos" />
+      <div>
+        <h3>Yara Sánchez</h3>
+        <p>Formada en la UNAM. Se especializa en nutrición clínica, prevención de enfermedades y salud femenina.</p>
+        <button class="chat-btn" onclick="openChat('Yara')">Chatear con Yara</button>
+      </div>
+    </div>
+
+    <div class="nutri-card">
+      <img src="https://placehold.co/300x300/FF9800/white?text=Adil" alt="Adil Vazquéz" />
+      <div>
+        <h3>Adil Vazquéz</h3>
+        <p>Graduado de la Universidad de Arkansas. Enfocado en nutrición metabólica y alimentación personalizada.</p>
+        <button class="chat-btn" onclick="openChat('Adil')">Chatear con Adil</button>
+      </div>
+    </div>
+
+    <div class="nutri-card">
+      <img src="https://placehold.co/300x300/E91E63/white?text=Natali" alt="Natali Galindo" />
+      <div>
+        <h3>Natali Galindo</h3>
+        <p>Egresada de la Universidad Iberoamericana. Especialista en nutrición holística y bienestar emocional.</p>
+        <button class="chat-btn" onclick="openChat('Natalia')">Chatear con Natali</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="productos">
+    <h2 class="section-title">Nuestros Productos — Basados en el Plato del Buen Comer</h2>
+    <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">
+      Todos nuestros productos son 100% orgánicos, frescos y se entregan en <strong>1 día</strong> dentro de Acapulco.<br>
+      <small>✅ Frutas y Verduras &nbsp;|&nbsp; 🌾 Cereales y Tubérculos &nbsp;|&nbsp; 🫘 Leguminosas &nbsp;|&nbsp; 🥚 Proteínas</small>
+    </p>
+
+    <div class="products-grid">
+      <!-- Frutas -->
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/4CAF50/white?text=Manzanas" alt="Manzanas" />
+        <h3>Manzanas Orgánicas</h3>
+        <p>1 kg — $45 MXN<br>Ricas en fibra soluble y antioxidantes. Ideal para snacks saludables.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FFC107/white?text=Plátano" alt="Plátano" />
+        <h3>Plátano Orgánico</h3>
+        <p>1 kg — $30 MXN<br>Alto en potasio y vitamina B6. Energía natural para tu día.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/E91E63/white?text=Fresas" alt="Fresas" />
+        <h3>Fresas</h3>
+        <p>500 g — $50 MXN<br>Vitamina C y antioxidantes. Perfectas para desayunos y postres.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FF9800/white?text=Mango" alt="Mango" />
+        <h3>Mango Ataúlfo</h3>
+        <p>1 unidad — $25 MXN<br>Beta-caroteno para la piel y vitamina A. Temporada: mayo-julio.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FF5722/white?text=Piña" alt="Piña" />
+        <h3>Piña Golden</h3>
+        <p>½ unidad — $35 MXN<br>Bromelina para digestión y vitamina C. ¡Dulce y refrescante!</p>
+      </div>
+
+      <!-- Verduras -->
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FF9800/white?text=Zanahorias" alt="Zanahorias" />
+        <h3>Zanahorias</h3>
+        <p>1 kg — $28 MXN<br>Alta en vitamina A (beta-caroteno) para visión y piel sana.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/4CAF50/white?text=Espinaca" alt="Espinaca" />
+        <h3>Espinaca</h3>
+        <p>500 g — $35 MXN<br>Hierro no hemo y ácido fólico. Ideal para batidos y ensaladas.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/F44336/white?text=Tomates" alt="Tomates" />
+        <h3>Tomates Orgánicos</h3>
+        <p>1 kg — $32 MXN<br>Licopeno antioxidante. Frescos y jugosos para salsas y guisos.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/00BCD4/white?text=Pepino" alt="Pepino" />
+        <h3>Pepino</h3>
+        <p>1 kg — $25 MXN<br>95% agua: hidrata y aporta vitamina K. Bajo en calorías.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/3F51B5/white?text=Brócoli" alt="Brócoli" />
+        <h3>Brócoli</h3>
+        <p>500 g — $40 MXN<br>Fibra, vitamina C y compuestos anticancerígenos (sulforafano).</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/8BC34A/white?text=Calabacita" alt="Calabacita" />
+        <h3>Calabacita</h3>
+        <p>1 kg — $30 MXN<br>Baja en calorías, rica en magnesio y vitamina B6. Versátil en cocinas.</p>
+      </div>
+
+      <!-- Cereales y tubérculos -->
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/795548/white?text=Avena" alt="Avena" />
+        <h3>Avena Integral</h3>
+        <p>500 g — $45 MXN<br>Beta-glucanos para colesterol y fibra soluble. Base de desayunos.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/CDDC39/white?text=Amaranto" alt="Amaranto" />
+        <h3>Amaranto</h3>
+        <p>400 g — $55 MXN<br>Proteína completa (incluye lisina). Sin gluten. Originario de México.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FF5722/white?text=Camote" alt="Camote" />
+        <h3>Camote Morado</h3>
+        <p>1 kg — $40 MXN<br>Antocianinas antioxidantes y bajo índice glucémico. Ideal al horno.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/BDBDBD/white?text=Arroz" alt="Arroz Integral" />
+        <h3>Arroz Integral</h3>
+        <p>1 kg — $48 MXN<br>Fibra y vitaminas del complejo B. Combina con leguminosas para proteína completa.</p>
+      </div>
+
+      <!-- Leguminosas -->
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/795548/white?text=Frijol" alt="Frijol Bayo" />
+        <h3>Frijol Bayo</h3>
+        <p>1 kg — $42 MXN<br>Proteína vegetal, fibra y hierro. Tradicional y nutritivo.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/9E9E9E/white?text=Lentejas" alt="Lentejas" />
+        <h3>Lentejas Verdes</h3>
+        <p>500 g — $38 MXN<br>Rápidas de cocer. Fuente de hierro y ácido fólico. Ideales en sopas.</p>
+      </div>
+
+      <!-- Alimentos de origen animal (proteínas) -->
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/FFEB3B/white?text=Huevos" alt="Huevos" />
+        <h3>Huevos Camperos</h3>
+        <p>12 pzas — $48 MXN<br>Proteína de alto valor biológico y colina para el cerebro.</p>
+      </div>
+      <div class="product-card">
+        <img src="https://placehold.co/300x200/03A9F4/white?text=Salmón" alt="Salmón" />
+        <h3>Salmón Fresco</h3>
+        <p>300 g — $120 MXN<br>Omega-3 (EPA/DHA) para corazón y cerebro. Fresco, nunca congelado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="historia">
+    <h2 class="section-title">Nuestra Historia</h2>
+    <div class="story-box">
+      <p>
+        GrowVidaCo nació de la convicción de que una vida saludable debe ser simple, accesible y llena de propósito.
+        Vimos a personas que querían mejorar su salud pero no sabían dónde encontrar profesionales confiables ni
+        alimentos de calidad cerca de casa. Así que decidimos crear un puente: un lugar donde la gente pueda encontrar
+        nutriólogos comprometidos y productos frescos, todo en un solo sitio.
+      </p>
+      <p>
+        Nuestra historia es la de pequeños productores y profesionales que se unen para transformar hábitos. Creemos
+        en la nutrición como acto de amor propio: decisiones pequeñas y constantes que construyen bienestar. En GrowVidaCo
+        acompañamos ese proceso con empatía, evidencia y servicio rápido.
+      </p>
+      <p>
+        Si hoy decides dar un paso hacia tu salud, nosotros caminamos contigo.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    © GrowVidaCo — Conecta con tu salud
+  </footer>
+
+  <!-- Chat Modal -->
+  <div id="chatModal">
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2 id="chatTitle">Chat con Nutriólogo</h2>
+      </div>
+      <div id="chatContent"></div>
+      <input id="userInput" type="text" placeholder="Escribe un mensaje..." />
+      <div class="chat-buttons">
+        <button class="send-btn" onclick="sendMessage()">Enviar</button>
+        <button class="close-btn" onclick="closeChat()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Respuestas personalizadas por nutriólogo (más naturales y variadas)
+    const messages = {
+      "Pepe": [
+        "¡Hola! Soy Pepe, especialista en nutrición deportiva. ¿En qué meta de rendimiento puedo ayudarte?",
+        "Genial, cuéntame más: ¿entrenas fuerza, resistencia o algo específico?",
+        "¿Cómo es tu alimentación antes y después del entrenamiento?",
+        "El descanso es clave. ¿Dormís al menos 7-8 horas?",
+        "Te puedo compartir un plan de hidratación y suplementación natural si gustas."
+      ],
+      "Sofía": [
+        "Hola, soy Sofía. Me encanta el bienestar integral. ¿Qué área te gustaría mejorar: digestión, peso o energía?",
+        "Entiendo. ¿Has notado relación entre tu alimentación y cómo te sientes?",
+        "La microbiota es clave. ¿Consumes alimentos fermentados o probióticos?",
+        "¿Prefieres cambios suaves y sostenibles, o estás listo para un reset más profundo?",
+        "Puedo darte 3 recetas antiinflamatorias con ingredientes que ya tienes en casa."
+      ],
+      "Yara": [
+        "Hola, soy Yara, nutrióloga clínica. ¿Tienes alguna condición (diabetes, tiroides, colesterol) que debamos considerar?",
+        "Gracias por compartirlo. ¿Qué medicamentos tomas actualmente?",
+        "¿Cómo te sientes después de comer? ¿Gases, pesadez, acidez?",
+        "La nutrición puede apoyar mucho tu tratamiento. ¿Tus estudios recientes están disponibles?",
+        "Voy a preparar un plan personalizado con tus necesidades clínicas en mente."
+      ],
+      "Adil": [
+        "Hola, soy Adil. Me enfoco en metabolismo. ¿Qué síntomas metabólicos notas? (cansancio, hambre constante, antojos)",
+        "Interesante. ¿Has medido glucosa o insulina en ayunas?",
+        "El sueño afecta directamente tu metabolismo. ¿Cómo es tu calidad de sueño?",
+        "¿Consumes carbohidratos en la noche? Podríamos ajustar su distribución.",
+        "Te puedo explicar cómo funciona la cetosis nutricional si te interesa."
+      ],
+      "Natalia": [
+        "Hola, soy Natalia. Creo que mente y cuerpo van de la mano. ¿Cómo te sientes emocionalmente al hablar de tu alimentación?",
+        "Gracias por tu honestidad. ¿Hay situaciones de estrés que afecten tus hábitos?",
+        "La alimentación intuitiva puede ayudarte a reconnectar con tus señales de hambre/saciedad.",
+        "¿Qué alimentos te traen recuerdos felices? Podemos integrarlos de forma saludable.",
+        "Te comparto una técnica de 2 minutos para calmarte antes de comer."
+      ]
+    };
+
+    // Almacenar historial de chats por nutriólogo
+    const chatHistory = {
+      "Pepe": [],
+      "Sofía": [],
+      "Yara": [],
+      "Adil": [],
+      "Natalia": []
+    };
+
+    let currentNutri = "";
+    let chatContent = null;
+    let userInput = null;
+    let isTyping = false;
+
+    function openChat(nutriName) {
+      currentNutri = nutriName;
+      document.getElementById('chatModal').style.display = 'flex';
+      document.getElementById('chatTitle').innerText = 'Chat con ' + (nutriName === "Natalia" ? "Natali" : nutriName);
+      chatContent = document.getElementById('chatContent');
+      userInput = document.getElementById('userInput');
+      
+      // Renderizar historial si ya hay mensajes
+      chatContent.innerHTML = '';
+      
+      if (chatHistory[currentNutri].length === 0) {
+        // Primer mensaje de bienvenida
+        const welcomeMsg = messages[currentNutri][0];
+        addNutriMessage(welcomeMsg);
+        // Guardar en historial
+        chatHistory[currentNutri].push({ sender: 'nutri', text: welcomeMsg });
+      } else {
+        // Renderizar historial completo
+        chatHistory[currentNutri].forEach(msg => {
+          if (msg.sender === 'user') {
+            addUserMessage(msg.text, false);
+          } else {
+            addNutriMessage(msg.text, false);
+          }
+        });
+      }
+      
+      setTimeout(() => userInput.focus(), 100);
+    }
+
+    function addUserMessage(msg, save = true) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message user-message';
+      messageDiv.innerHTML = `<strong>Tú:</strong> ${msg}`;
+      chatContent.appendChild(messageDiv);
+      chatContent.scrollTop = chatContent.scrollHeight;
+      
+      if (save) {
+        chatHistory[currentNutri].push({ sender: 'user', text: msg });
+      }
+    }
+
+    function addNutriMessage(msg, save = true) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message nutri-message';
+      messageDiv.innerHTML = `<strong>${currentNutri === "Natalia" ? "Natali" : currentNutri}:</strong> ${msg}`;
+      chatContent.appendChild(messageDiv);
+      chatContent.scrollTop = chatContent.scrollHeight;
+      
+      if (save) {
+        chatHistory[currentNutri].push({ sender: 'nutri', text: msg });
+      }
+    }
+
+    function showTyping() {
+      if (isTyping) return;
+      isTyping = true;
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message typing';
+      typingDiv.id = 'typingIndicator';
+      typingDiv.textContent = 'Escribiendo...';
+      chatContent.appendChild(typingDiv);
+      chatContent.scrollTop = chatContent.scrollHeight;
+    }
+
+    function hideTyping() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) indicator.remove();
+      isTyping = false;
+    }
+
+    function sendMessage() {
+      const msg = userInput.value.trim();
+      if (!msg) return;
+
+      addUserMessage(msg);
+      userInput.value = "";
+
+      // Mostrar "escribiendo..."
+      showTyping();
+
+      // Simular tiempo de respuesta humana
+      setTimeout(() => {
+        hideTyping();
+        
+        // Seleccionar mensaje inteligentemente (no repetir el último)
+        const history = chatHistory[currentNutri];
+        const lastNutriMsgs = history
+          .filter(m => m.sender === 'nutri')
+          .map(m => m.text);
+        
+        let response;
+        const possibleResponses = messages[currentNutri].filter(r => !lastNutriMsgs.includes(r));
+        
+        if (possibleResponses.length > 0) {
+          response = possibleResponses[0]; // tomar el primero no usado
+        } else {
+          // Si ya usó todos, repetir el segundo (menos repetitivo que el primero)
+          response = messages[currentNutri][1] || messages[currentNutri][0];
+        }
+        
+        addNutriMessage(response);
+      }, 1200 + Math.random() * 800); // entre 1.2 y 2 segundos
+    }
+
+    function closeChat() {
+      document.getElementById('chatModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('chatModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeChat();
+      }
+    });
+
+    // Enter key to send message
+    document.getElementById('userInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
